@@ -61,9 +61,9 @@ object ThreadT {
   def roundRobin[M[_]: Monad, A](main: ThreadT[M, A]): M[Boolean] = {
     // we maintain a separate head just to avoid queue prepending
     case class LoopState(
-        head: Option[() => ThreadT[M, _]],
-        work: Queue[() => ThreadT[M, _]],
-        locks: Map[MonitorId, Queue[() => ThreadT[M, _]]])
+        head: Option[() => ThreadT[M, ?]],
+        work: Queue[() => ThreadT[M, ?]],
+        locks: Map[MonitorId, Queue[() => ThreadT[M, ?]]])
 
     Monad[M].tailRecM(LoopState(Some(() => main), Queue.empty, Map.empty)) { ls =>
       val LoopState(head, work, locks) = ls
