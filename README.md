@@ -1,6 +1,6 @@
 # coop
 
-Based on http://www.haskellforall.com/2013/06/from-zero-to-cooperative-threads-in-33.html. All credit to Gabriel Gonzales. The minor API and implementation differences from his Haskell version are due to Scala being Scala, and not any sign of original thought on my part.
+Based on http://www.haskellforall.com/2013/06/from-zero-to-cooperative-threads-in-33.html. All credit to Gabriella Gonzalez. The minor API and implementation differences from her Haskell version are due to Scala being Scala, and not any sign of original thought on my part.
 
 ...okay I take that back. The implementation of monitors is original, but it's so obvious that I'm not sure it counts as anything to take credit for.
 
@@ -10,7 +10,7 @@ Based on http://www.haskellforall.com/2013/06/from-zero-to-cooperative-threads-i
 libraryDependencies += "org.typelevel" %% "coop" % "<version>"
 ```
 
-Published for Scala 2.13, 2.12, 3.0.0-M2, and 3.0.0-M3, with cross-publication for ScalaJS 1.x. Depends on Cats Free 2.3.1 and Cats MTL 1.1.1.
+Published for Scala 2.13, 2.12, 3.1, with cross-publication for ScalaJS 1.10 and Scala Native 0.4.5. Depends on Cats Free 2.8.0 and Cats MTL 1.3.0.
 
 ```scala
 import coop.ThreadT
