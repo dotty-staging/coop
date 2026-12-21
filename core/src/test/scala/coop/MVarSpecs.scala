@@ -133,9 +133,9 @@ class MVarSpecs extends Specification {
     }
   }
 
-  def runToCompletionEmpty[S: Monoid](fa: F[S, _]): S =
+  def runToCompletionEmpty[S: Monoid](fa: F[S, ?]): S =
     runToCompletion(Monoid[S].empty, fa)
 
-  def runToCompletion[S](init: S, fa: F[S, _]): S =
+  def runToCompletion[S](init: S, fa: F[S, ?]): S =
     ThreadT.roundRobin(MVar.resolve(fa)).runS(init).value
 }
